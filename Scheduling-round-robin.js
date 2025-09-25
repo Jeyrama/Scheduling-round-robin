@@ -46,3 +46,5 @@ function roundRobin(jobs, slice, index){
   };
   return time;
 }
+
+// or
