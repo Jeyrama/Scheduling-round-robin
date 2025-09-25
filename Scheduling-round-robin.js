@@ -34,3 +34,15 @@ You can assume that the processor can switch jobs between cc so it does not add 
 
 
 // Solution
+
+function roundRobin(jobs, slice, index){
+  time=0;
+  i=0;
+  while (jobs[index]!==0){
+    proc=Math.min(slice,jobs[i%jobs.length]);
+    jobs[i%jobs.length]-=proc;
+    time+=proc;
+    i++;
+  };
+  return time;
+}
