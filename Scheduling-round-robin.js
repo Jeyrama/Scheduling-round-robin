@@ -48,3 +48,53 @@ function roundRobin(jobs, slice, index){
 }
 
 // or
+
+function roundRobin(jobs, slice, index)
+{
+  let queue = jobs; // copy the jobs array; use the copy to maintain our queue
+  let totalCycles = 0;
+  let didCompleteJob = false; // flag to determine when we've finished our job
+  
+  // While the intended job is not complete...
+  while (!didCompleteJob)
+  {
+      // Iterate through each job in the queue...
+      for (let job = 0; job < queue.length; job++)
+      {
+          // For each job in the queue, process the job by the number of cc's of the slice...
+          for (let cycles = slice; cycles > 0; cycles--)
+          {            
+              // So long as the current job is not complete keep incrementing our total cycle
+              // time and continue to process for the amount of time allotted by the slice.
+              if (queue[job] > 0)
+              {
+                  totalCycles++;
+                
+                  // reduce the job's cycles count by 1
+                  // splice(indexWhereChangeBegins, numOfElementsToReplace, theReplacementValue)
+                  queue.splice(job, 1, queue[job] - 1);
+                
+              // Should the current job be completed during this cycle...
+              } else 
+              { 
+                //...yield and move on to the next job
+                break; 
+              }
+            
+          } // end of cycles loop
+        
+        // check our finish condtions: if the job we're interested in is the current job being processed
+        // and has been completed, then set our didCompleteJob flag to true and stop processing.
+        if (job == index && queue[job] == 0)
+        {
+           didCompleteJob = true;
+           break; // stop processing; break the loop now that our conditions are met
+        }
+        
+      } // end of jobs loop
+    
+  } // end of while loop
+  
+  return totalCycles;
+  
+} // end of function
